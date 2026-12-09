@@ -1,8 +1,8 @@
 plugins {
   java
-  id("org.springframework.boot") version "4.1.2"
+  id("org.springframework.boot") version "4.2.0"
   id("io.spring.dependency-management") version "1.1.7"
-  id("com.diffplug.spotless") version "8.11.0"
+  id("com.diffplug.spotless") version "8.12.0"
 }
 
 group = "com.ticketsystem"
@@ -32,11 +32,11 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-security")
   implementation("org.springframework.boot:spring-boot-starter-session-jdbc")
   implementation("org.springframework.boot:spring-boot-starter-validation")
-  implementation("org.bouncycastle:bcprov-jdk18on:1.86")
-  implementation("com.bucket4j:bucket4j_jdk17-core:8.22.0")
+  implementation("org.bouncycastle:bcprov-jdk18on:1.87")
+  implementation("com.bucket4j:bucket4j_jdk17-core:8.23.0")
   // WP-02c: QR code for TOTP enrolment, drawn as SVG path data (ZXing core only, no AWT). TOTP
   // itself is plain JDK code (auth/mfa/Totp.java).
-  implementation("com.google.zxing:core:3.5.3")
+  implementation("com.google.zxing:core:3.5.4")
   // Outbound mail (WP-02a): Spring's JavaMailSender over Angus Mail, and plain Thymeleaf (no
   // Spring MVC view integration) for the system email templates.
   implementation("org.springframework.boot:spring-boot-starter-mail")
@@ -55,7 +55,7 @@ dependencies {
   // managed by Boot; 10.10 is of 2026-09-17. The OIDC code flow itself is small and lives in
   // auth/entra: the client is built from database settings (ADR-025), which the static
   // spring-boot-starter-oauth2-client registration does not fit.
-  implementation("com.nimbusds:nimbus-jose-jwt:10.10")
+  implementation("com.nimbusds:nimbus-jose-jwt:10.11")
   implementation("org.flywaydb:flyway-database-postgresql")
   // Compile scope since WP-02b: ApplicationRolePasswordCallback uses PGConnection.alterUserPassword
   // to set the application role's password with client-side SCRAM hashing.
@@ -75,13 +75,13 @@ dependencies {
   // In-process SMTP server for the outbox integration tests. Its own Jakarta Mail jars are
   // excluded so only the ones from spring-boot-starter-mail are on the classpath (no duplicate
   // jakarta.mail classes).
-  testImplementation("com.icegreen:greenmail:2.1.15") {
+  testImplementation("com.icegreen:greenmail:2.1.16") {
     exclude(group = "org.eclipse.angus", module = "jakarta.mail")
     exclude(group = "jakarta.mail", module = "jakarta.mail-api")
   }
   // Architecture rules (WP-03, C13): every repository method on client-owned data takes an
   // AccessScope; only the reference module builds ticket references.
-  testImplementation("com.tngtech.archunit:archunit-junit5:1.4.1")
+  testImplementation("com.tngtech.archunit:archunit-junit5:1.5.1")
   testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
